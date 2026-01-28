@@ -52,3 +52,11 @@ To import definitions into a target store:
 ```bash
 python migrator.py import
 ```
+
+## Important clarifications about how it works:
+
+- Skipping system settings: The script automatically skips definitions that belong to Shopify (in the shopify namespace), because the platform does not allow them to be created manually (they are standard for every new store).
+
+- Definitions only: As agreed, the script transfers the structure (types, names, validations), but not the actual field values.
+
+- Existing data: If the new store already contains a definition with the same name, the script simply skips it to avoid creating duplicates or errors.
